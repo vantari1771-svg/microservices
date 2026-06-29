@@ -11,7 +11,7 @@ import reactor.core.publisher.Mono;
 public class JwtValidationException {
   @ExceptionHandler(WebClientResponseException.Unauthorized.class)
   public Mono<Void> handleUnauthorizedException(ServerWebExchange exchange){
-    exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
+    exchange.setResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
     return exchange.getResponse().setComplete();
   }
 }
